@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f140f" />
+  <meta name="description" content="Age of War — build historical armies across ten ages, deploy them on a battlefield and watch autonomous factions fight." />
+  <title>Age of War — Battlefield Scenario Simulator</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2.2 2.2v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-select" viewBox="0 0 16 16"><path d="M3 2l9 5-4 1.2L6.5 13z" fill="currentColor"/></symbol>
+      <symbol id="i-brush" viewBox="0 0 16 16"><path d="M10.5 2.5l3 3-6 6-3-3z" fill="currentColor"/><path d="M4 9.5l2.5 2.5c-.8 1.8-2.6 2.3-4.5 2 .3-1.9.2-3.7 2-4.5z" fill="currentColor" opacity=".7"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 16 16"><path d="M3.5 14V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.5 2.5h8l-2 3 2 3h-8z" fill="currentColor"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 16 16"><path d="M5 8V3.5a1 1 0 0 1 2 0V7m0-4.5a1 1 0 0 1 2 0V7m0-3.5a1 1 0 0 1 2 0V8m0-2.5a1 1 0 0 1 2 0V10c0 2.5-1.8 4-4 4H8.5C7 14 6 13.3 5.2 12L3.3 9.2a1 1 0 0 1 1.6-1.2L5 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 16 16"><path d="M2 2h12v12H2zM6 2v12M10 2v12M2 6h12M2 10h12" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-range" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></symbol>
+      <symbol id="i-label" viewBox="0 0 16 16"><path d="M2 4h9l3 4-3 4H2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-fit" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 16 16"><path d="M5 4L2 7l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 7H10a4 4 0 0 1 0 8H7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 16 16"><path d="M11 4l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 7H6a4 4 0 0 0 0 8h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 3l9.5 9.5M3 4l9.5 9.5M4 3H2v2M20 3L10.5 12.5M21 4l-9.5 9.5M20 3h2v2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M6.5 15.5l2 2M15.5 17.5l2-2M5 20l3-3M19 20l-3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><svg width="20" height="20"><use href="#i-swords"/></svg></div>
+        <div><strong>AGE OF WAR</strong><small>SCENARIO COMMAND</small></div>
+      </div>
+      <div class="scenario-name">
+        <span class="live-dot" id="liveDot"></span>
+        <span id="scenarioTitle" class="title-text">Untitled Scenario</span>
+        <span class="chip" id="ageChip">MEDIEVAL</span>
+        <span class="chip muted" id="objChip">ANNIHILATION</span>
+      </div>
+      <div class="sim-controls" role="group" aria-label="Simulation controls">
+        <button class="btn run" id="runBtn" title="Run / pause battle (Space)"><svg width="12" height="12"><use href="#i-play"/></svg><span>RUN BATTLE</span></button>
+        <button class="btn ghost icon-only" id="resetBtn" title="Reset to deployment (R)" disabled><svg width="14" height="14"><use href="#i-reset"/></svg></button>
+        <div class="seg" id="speedSeg" title="Simulation speed (1–4)">
+          <button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button data-speed="8">8×</button>
+        </div>
+        <div class="clock"><small>ELAPSED</small><b id="elapsed">00:00</b></div>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost icon-only" id="undoBtn" title="Undo (Ctrl+Z)"><svg width="14" height="14"><use href="#i-undo"/></svg></button>
+        <button class="btn ghost icon-only" id="redoBtn" title="Redo (Ctrl+Shift+Z)"><svg width="14" height="14"><use href="#i-redo"/></svg></button>
+        <button class="btn ghost" id="newBtn" title="New scenario">New</button>
+        <button class="btn ghost" id="libraryBtn" title="Saved scenarios and samples">Scenarios</button>
+        <button class="btn ghost" id="saveBtn" title="Save to browser storage (Ctrl+S)">Save</button>
+        <button class="btn ghost" id="exportBtn" title="Download scenario JSON">Export</button>
+        <label class="btn ghost import-label" title="Load scenario JSON">Import<input id="importInput" type="file" accept=".json,application/json" hidden></label>
+        <button class="btn ghost icon-only" id="helpBtn" title="Controls &amp; help">?</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar left" aria-label="Unit library">
+        <div class="panel-heading"><div><span class="eyebrow">ARSENAL</span><h2>Unit Library</h2></div><span class="count" id="unitCount">0</span></div>
+        <label class="search"><svg width="13" height="13"><use href="#i-search"/></svg><input id="unitSearch" placeholder="Search units, classes…" autocomplete="off" /></label>
+        <div class="row2">
+          <div><label class="field-label" for="ageSelect">HISTORICAL AGE</label><select id="ageSelect" class="select"></select></div>
+        </div>
+        <label class="check"><input type="checkbox" id="includeEarlier"> Include earlier ages</label>
+        <div class="tabs" id="categoryTabs"></div>
+        <div class="place-bar">
+          <span class="field-label inline">DEPLOY AS</span>
+          <select id="activeFaction" class="select sm" title="Faction for newly placed parties"></select>
+          <span class="field-label inline">×</span>
+          <input id="placeCount" class="num-input" type="number" min="1" max="100" value="8" title="Units per placed party">
+        </div>
+        <div id="unitList" class="unit-list"></div>
+        <div class="hint" id="libraryHint">Click a unit, then click the map to deploy a new party. Use <b>+</b> to add to the selected party.</div>
+      </aside>
+
+      <section class="battle-area">
+        <div class="map-toolbar">
+          <div class="tool-group" id="toolGroup">
+            <button class="tool active" data-tool="select" title="Select / move / rotate parties (V)"><svg width="14" height="14"><use href="#i-select"/></svg></button>
+            <button class="tool" data-tool="paint" title="Paint terrain (B)"><svg width="14" height="14"><use href="#i-brush"/></svg></button>
+            <button class="tool" data-tool="objective" title="Place objective points (O)"><svg width="14" height="14"><use href="#i-flag"/></svg></button>
+            <button class="tool" data-tool="pan" title="Pan the map (H) — or right-drag"><svg width="14" height="14"><use href="#i-hand"/></svg></button>
+          </div>
+          <div class="paint-bar" id="paintBar" hidden>
+            <div class="swatches" id="terrainSwatches"></div>
+            <label class="brush-size">BRUSH <input type="range" id="brushSize" min="1" max="6" value="2"><b id="brushLabel">2</b></label>
+          </div>
+          <div class="map-title" id="mapTitle"><span class="eyebrow">TACTICAL VIEW</span><span class="coordinates" id="coords">X 000 · Y 000 · —</span></div>
+          <div class="toolbar-actions">
+            <button class="icon-btn active" id="gridBtn" title="Toggle grid (G)"><svg width="14" height="14"><use href="#i-grid"/></svg></button>
+            <button class="icon-btn active" id="rangeBtn" title="Toggle range rings"><svg width="14" height="14"><use href="#i-range"/></svg></button>
+            <button class="icon-btn active" id="labelBtn" title="Toggle party labels"><svg width="14" height="14"><use href="#i-label"/></svg></button>
+            <span class="sep"></span>
+            <button class="icon-btn" id="zoomOut" title="Zoom out">−</button>
+            <span id="zoomLabel" class="zoom-label">100%</span>
+            <button class="icon-btn" id="zoomIn" title="Zoom in">+</button>
+            <button class="icon-btn" id="fitView" title="Fit map (F)"><svg width="14" height="14"><use href="#i-fit"/></svg></button>
+          </div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="battlefield"></canvas>
+          <div class="map-overlay top-left"><span class="map-tag" id="modeTag">EDITOR</span><span class="map-tag muted" id="weatherTag">CLEAR · DAY</span></div>
+          <div class="map-overlay top-right" id="objectiveHud" hidden></div>
+          <div class="map-overlay bottom-left"><span id="mapHint">Select a unit or party to deploy forces</span></div>
+          <div class="minimap-wrap"><canvas id="minimap" width="200" height="130"></canvas></div>
+          <div class="banner-overlay" id="bannerOverlay" hidden></div>
+        </div>
+      </section>
+
+      <aside class="sidebar right" aria-label="Command panel">
+        <div class="rtabs" id="rightTabs">
+          <button data-tab="inspector" class="active">Inspector</button>
+          <button data-tab="scenario">Scenario</button>
+          <button data-tab="factions">Factions</button>
+        </div>
+        <div class="rpanel" id="panel-inspector"></div>
+        <div class="rpanel" id="panel-scenario" hidden></div>
+        <div class="rpanel" id="panel-factions" hidden></div>
+      </aside>
+    </main>
+
+    <section class="bottom-panel">
+      <div class="bp-col roster">
+        <div class="bottom-title"><div><span class="eyebrow">ORDER OF BATTLE</span><strong>Army Parties</strong></div><div class="bt-actions"><span class="small-muted" id="partySummary">0 parties</span><button class="text-btn" id="addPartyBtn">+ NEW PARTY</button></div></div>
+        <div class="party-strip" id="partyStrip"></div>
+      </div>
+      <div class="bp-col factions-overview">
+        <div class="bottom-title"><div><span class="eyebrow">FORCES</span><strong>Faction Strength</strong></div></div>
+        <div id="factionOverview" class="faction-overview"></div>
+      </div>
+      <div class="bp-col log" id="logCol">
+        <div class="bottom-title"><div><span class="eyebrow">COMMS</span><strong>Event Log</strong></div><button class="text-btn" id="logToggle">COLLAPSE</button></div>
+        <div id="eventLog" class="event-log"></div>
+      </div>
+    </section>
+    <footer class="statusbar"><span><i class="status-dot"></i> <span id="statusText">SYSTEM OPERATIONAL</span></span><span id="perfText">—</span><span id="saveState">LOCAL STORAGE READY</span></footer>
+  </div>
+
+  <div class="modal-root" id="modalRoot" hidden></div>
+  <div class="tooltip" id="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

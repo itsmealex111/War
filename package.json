@@ -1,0 +1,20 @@
+{
+  "name": "age-of-war-battle-simulator",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Historical RTS battlefield scenario simulator — build armies across ten ages and watch autonomous battles.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "assets": "node scripts/export-assets.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
